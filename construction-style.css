@@ -70,6 +70,37 @@ header.trade-header {
   white-space: nowrap;
 }
 
+.trade-switcher {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 26px 5px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trade-switcher:focus {
+  outline: 2px solid #94a3b8;
+  outline-offset: 2px;
+}
+
+.trade-switcher option {
+  color: #18202c;
+  background: #ffffff;
+  font-weight: 600;
+}
+
 .header-titles {
   min-width: 0;
 }

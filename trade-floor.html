@@ -19,7 +19,14 @@
 <body class="trade-page">
   <header class="trade-header">
     <div class="header-left">
-      <span class="trade-badge" style="background:#7c4a2d">工種 05｜地板工程</span>
+      <select class="trade-switcher" aria-label="切換工種" style="background-color:#7c4a2d" onchange="if(this.value)location.href=this.value">
+        <option value="./index.html">總覽｜全部工種放樣</option>
+        <option value="./trade-paint.html">工種 01｜油漆工程</option>
+        <option value="./trade-electrical.html">工種 02｜水電與軌道燈</option>
+        <option value="./trade-ac.html">工種 03｜冷氣工程</option>
+        <option value="./trade-ceiling-acoustic.html">工種 04｜天花板吸音板</option>
+        <option value="./trade-floor.html" selected>工種 05｜地板工程</option>
+      </select>
       <div class="header-titles">
         <h1>全室地板淨尺寸與鋪設方向圖</h1>
         <p>淨尺寸 590 × 360 cm（21.24 m² / 6.42 坪）｜深色木地板長向鋪設</p>
@@ -31,7 +38,6 @@
         <button class="view-tab" data-view="3d">3D 檢視</button>
         <button class="view-tab" data-view="2d">2D 放樣圖</button>
       </div>
-      <a class="nav-link-btn" href="./index.html">全部工種</a>
     </div>
   </header>
 

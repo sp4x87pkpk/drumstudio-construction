@@ -4,7 +4,7 @@
 
 ## GitHub Pages 公開連結
 
-- **施工總控台（屋主管理／複製各工種連結）**：https://sp4x87pkpk.github.io/drumstudio-construction/
+- **施工放樣總覽（複製各工種連結）**：https://sp4x87pkpk.github.io/drumstudio-construction/
 - **01 油漆工程**：https://sp4x87pkpk.github.io/drumstudio-construction/trade-paint.html
 - **02 水電與軌道燈**：https://sp4x87pkpk.github.io/drumstudio-construction/trade-electrical.html
 - **03 冷氣工程**：https://sp4x87pkpk.github.io/drumstudio-construction/trade-ac.html
@@ -16,5 +16,5 @@
 - `construction-data.js`：全室幾何座標與五大工種規格單一資料源（修改此檔即全站同步）
 - `construction-engine.js`：共用 Three.js 3D 檢視器與 SVG 2D 正投影放樣圖引擎
 - `construction-style.css`：桌面／手機自適應工程圖介面樣式
-- `index.html`：施工總控台首頁
+- `index.html`：施工放樣總覽首頁
 - `trade-*.html`：五大工種獨立入口頁
