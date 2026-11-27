@@ -1199,8 +1199,8 @@ function buildCeilingAcousticBlueprints() {
   `;
 
   return (
-    cardWrap('2D 天花板 6 片吸音雲（24 孔鋼索）與橫梁平面放樣圖', '藍點為天花板膨脹螺絲鑽孔點，橘色虛線為軌道燈位置', planSvg) +
-    cardWrap('2D 後區 X-Z 縱向側剖面施工圖（橫梁 5 cm 包覆 ＋ 10 cm 45° 斜掛）', '檢核 x = 520 cm 短軌零遮光 47.5 cm 淨空帶', secSvg)
+    cardWrap('2D 天花板 6 片吸音雲與橫梁平面座標圖', '藍點為吸音雲四角懸吊參考位置，橘色虛線為軌道燈位置', planSvg) +
+    cardWrap('2D 後區 X-Z 縱向側剖面尺寸圖（橫梁 5 cm 包覆 ＋ 10 cm 45° 斜掛）', '標示 x = 520 cm 短軌與 47.5 cm 淨空帶尺寸', secSvg)
   );
 }
 
@@ -1225,22 +1225,22 @@ function buildFloorBlueprints() {
       <line x1="${ox + 1.2 * s}" y1="${oy + 1.8 * s}" x2="${ox + 4.7 * s}" y2="${oy + 1.8 * s}" stroke="#5A3E2B" stroke-width="3"/>
       <polygon points="${ox + 4.7 * s},${oy + 1.8 * s} ${ox + 4.55 * s},${oy + 1.72 * s} ${ox + 4.55 * s},${oy + 1.88 * s}" fill="#5A3E2B"/>
       <polygon points="${ox + 1.2 * s},${oy + 1.8 * s} ${ox + 1.35 * s},${oy + 1.72 * s} ${ox + 1.35 * s},${oy + 1.88 * s}" fill="#5A3E2B"/>
-      <text x="${ox + 2.95 * s}" y="${oy + 1.62 * s}" text-anchor="middle" font-size="13" font-weight="700" fill="#4e3524">長向鋪設方向（深色紐約老宅木地板）</text>
-      <text x="${ox + 2.95 * s}" y="${oy + 2.08 * s}" text-anchor="middle" font-size="11.5" fill="#475569">淨面積 21.24 m²（6.42 坪）｜含損耗建議抓 7.0 ~ 7.2 坪</text>
+      <text x="${ox + 2.95 * s}" y="${oy + 1.62 * s}" text-anchor="middle" font-size="13" font-weight="700" fill="#4e3524">長向鋪設方向（590 cm）</text>
+      <text x="${ox + 2.95 * s}" y="${oy + 2.08 * s}" text-anchor="middle" font-size="11.5" fill="#475569">淨面積 21.24 m²（6.42 坪）</text>
 
       <!-- A2 Entrance door threshold -->
       <line x1="${ox}" y1="${oy + 2.70 * s}" x2="${ox}" y2="${oy + H}" stroke="#dc2626" stroke-width="5"/>
-      <text x="${ox + 12}" y="${oy + 3.18 * s}" font-size="10.5" font-weight="700" fill="#b91c1c">A2 外開鋁門檻收邊 (90 cm)</text>
+      <text x="${ox + 12}" y="${oy + 3.18 * s}" font-size="10.5" font-weight="700" fill="#b91c1c">A2 外開鋁門洞 (90.0 cm)</text>
 
       <!-- A1 Sealed door bottom edge -->
       <line x1="${ox + W}" y1="${oy + 2.715 * s}" x2="${ox + W}" y2="${oy + H}" stroke="#0284c7" stroke-width="5"/>
-      <text x="${ox + W - 12}" y="${oy + 3.18 * s}" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">A1 原鋁門底緣收邊 (88.5 cm)</text>
+      <text x="${ox + W - 12}" y="${oy + 3.18 * s}" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">A1 原鋁門底緣 (88.5 cm)</text>
 
       ${dimLine(ox, oy, ox + W, oy, '淨長 590 cm', -20)}
       ${dimLine(ox, oy, ox, oy + H, '淨寬 360 cm', -18)}
     </svg>
   `;
-  return cardWrap('2D 地板淨尺寸與鋪設方向放樣圖', '無固定隔間，全室矩形直鋪；收邊（踢腳板／矽利康）待現場確認', svg);
+  return cardWrap('2D 地板淨尺寸與鋪設方向圖', '空間淨尺寸 590 × 360 cm，無隔間；牆邊收邊待定', svg);
 }
 
 // 5. AC 2D Blueprints
@@ -1266,7 +1266,7 @@ function buildACBlueprints() {
       <text x="${ox + W / 2}" y="${oy + 0.21 * s}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">A2 牆頂凸梁（突出 15 cm，梁底離地 255.5 cm）</text>
       <!-- Sealed window (y=1.20..2.70) -->
       <rect x="${ox + 1.20 * s}" y="${oy + 0.345 * s}" width="${1.50 * s}" height="${1.60 * s}" fill="#f1e4d1" stroke="#b45309" stroke-dasharray="4,3"/>
-      <text x="${ox + 1.95 * s}" y="${oy + 1.15 * s}" text-anchor="middle" font-size="11" fill="#92400e">木板封窗（不可掛機）</text>
+      <text x="${ox + 1.95 * s}" y="${oy + 1.15 * s}" text-anchor="middle" font-size="11" fill="#92400e">木板封窗 (150×160 cm)</text>
       <!-- Transom + Door -->
       <rect x="${ox + 2.70 * s}" y="${oy + 0.34 * s}" width="${0.806 * s}" height="${0.495 * s}" fill="#f1e4d1" stroke="#b45309" stroke-dasharray="4,3"/>
       <rect x="${ox + 2.70 * s}" y="${oy + 0.835 * s}" width="${0.90 * s}" height="${2.065 * s}" fill="#e2e8f0" stroke="#475569"/>
@@ -1313,13 +1313,13 @@ function buildACBlueprints() {
       <text x="${px + 1.15 * ps}" y="${py + 0.65 * ps}" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">冷氣出風方向（避開吸音雲與軌道）</text>
       <text x="${px + 3.28 * ps}" y="${py + 1.85 * ps}" text-anchor="middle" font-size="10.5" fill="#64748b">吸音雲 (垂降 18 cm)</text>
       <text x="${px - 10}" y="${py + 0.60 * ps}" text-anchor="end" font-size="10" font-weight="700" fill="#0284c7">A2 室內機</text>
-      <text x="${px + 0.1 * ps}" y="${py + 3.6 * ps + 20}" font-size="10.5" fill="#475569">室外機位置、冷媒管洗孔點與排水管路徑待現場勘查定案</text>
+      <text x="${px + 0.1 * ps}" y="${py + 3.6 * ps + 20}" font-size="10.5" fill="#475569">室外機位置與管線路徑：待現場評估確認</text>
     </svg>
   `;
 
   return (
-    cardWrap('2D A2 入口牆正立面定位圖（室內機與避讓檢核）', '掛設於最左側 120 cm 實心水泥牆，避開木板封窗與下方吸音板', elevSvg) +
-    cardWrap('2D 俯視氣流與高空設備避讓圖', '橘色虛線為主軌道、灰色虛線為天花板吸音雲', planSvg)
+    cardWrap('2D A2 入口牆正立面定位圖', '左側實心水泥牆寬 120 cm，標示梁底、機身與周邊淨距', elevSvg) +
+    cardWrap('2D 俯視位置與周邊物件距離圖', '橘色虛線為主軌道（y = 70 / 290 cm）、灰色虛線為天花板吸音雲', planSvg)
   );
 }
 
