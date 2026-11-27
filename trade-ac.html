@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>冷氣工程放樣圖 — Drum Studio (5.90 × 3.60 × 2.90 m)</title>
+  <meta property="og:title" content="冷氣室內機定位與避讓 3D / 2D 施工圖 — Drum Studio" />
+  <meta property="og:description" content="A2 入口牆最左側 120 cm 實心水泥牆掛機定位，避開木板封窗、吸音板與軌道燈，室外機待現場勘查。" />
+  <link rel="stylesheet" href="./construction-style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="trade-page">
+  <header class="trade-header">
+    <div class="header-left">
+      <span class="trade-badge" style="background:#0284c7">工種 03｜冷氣工程</span>
+      <div class="header-titles">
+        <h1>冷氣室內機定位與高空設備避讓施工圖</h1>
+        <p>掛設於 A2 入口牆左側 120 cm 實心水泥牆｜室外機與洗孔待現場勘查確認</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="view-tabs">
+        <button class="view-tab" data-view="split">3D＋2D 並排</button>
+        <button class="view-tab" data-view="3d">3D 檢視</button>
+        <button class="view-tab" data-view="2d">2D 放樣圖</button>
+      </div>
+      <a class="nav-link-btn" href="./index.html">全部工種</a>
+    </div>
+  </header>
+
+  <div class="trade-workspace">
+    <aside class="trade-sidebar">
+      <div class="spec-card">
+        <h2>室內機定位與避讓規格</h2>
+        <table class="spec-table">
+          <tr><th>掛設牆面</th><td>A2 入口牆最左側實心水泥牆（寬 120 cm）</td></tr>
+          <tr><th>水平範圍</th><td>距 B1 左牆 14 ~ 106 cm（機身參考寬 92 cm）</td></tr>
+          <tr><th>高度定位</th><td>機頂離地 240 cm、機底離地 210 cm（機高參考 30 cm）</td></tr>
+          <tr><th>上方迴風</th><td>距 A2 牆頂凸梁底（255.5 cm）淨空 15.5 cm</td></tr>
+          <tr><th>下方避讓</th><td>未來 A2 牆吸音板（離地 80~200 cm），淨空 10 cm</td></tr>
+          <tr><th>220V 電源</th><td>P-AC 設於機身右側（y = 108 cm、離地 235 cm）</td></tr>
+          <tr><th>建議噸數</th><td>約 3.6 ~ 4.1 kW（6.42 坪含人員、燈具與器材發熱）</td></tr>
+          <tr><th>室外機管路</th><td>待冷氣團隊現場勘查決定放置位置、洗孔與排水方向</td></tr>
+        </table>
+      </div>
+
+      <div class="spec-card">
+        <h2>3D 視角與避讓參考圖層</h2>
+        <div class="camera-bar">
+          <button class="cam-btn" data-cam="a2">正視 A2 掛機牆</button>
+          <button class="cam-btn" data-cam="iso">總覽等角</button>
+          <button class="cam-btn" data-cam="top">俯視氣流與避讓</button>
+          <button class="cam-btn" data-cam="b1">側面檢核凸梁淨空</button>
+        </div>
+        <div class="toggle-list" style="margin-top:10px;">
+          <label class="toggle-item"><input type="checkbox" id="chk-layer-wallref" checked /> 顯示未來 A2 牆吸音板（半透明）</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-layer-elec" checked /> 顯示 220V 電源與軌道燈</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-layer-cloud" checked /> 顯示天花板吸音雲</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-autohide" checked /> 自動透明化近側牆面</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-labels" checked /> 顯示 3D 標註</label>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h2>施工注意事項</h2>
+        <ul class="spec-list" id="notes-list"></ul>
+      </div>
+    </aside>
+
+    <main class="trade-stage stage-mode-split" id="trade-stage">
+      <div class="pane-3d">
+        <canvas id="canvas-3d"></canvas>
+        <div class="floating-badge">
+          <strong>3D 冷氣室內機定位與避讓檢核</strong>
+          <span>藍線為出風方向，下方半透明板為未來牆面吸音板位置</span>
+        </div>
+        <div class="floating-legend">
+          <span class="legend-chip"><span class="legend-dot" style="background:#0284c7"></span>冷氣室內機／220V</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#94a3b8"></span>未來吸音板（避讓參考）</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#d97706"></span>軌道燈避讓參考</span>
+        </div>
+      </div>
+      <div class="pane-2d" id="pane-2d"></div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { AC_SPEC } from './construction-data.js';
+    import { initTradePage } from './construction-engine.js';
+
+    document.getElementById('notes-list').innerHTML = AC_SPEC.notes.map((n) => `<li>${n}</li>`).join('');
+    initTradePage({ mode: 'ac', defaultCamera: 'a2' });
+  </script>
+</body>
+</html>

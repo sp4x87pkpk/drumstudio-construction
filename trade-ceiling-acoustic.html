@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>天花板吸音板放樣圖 — Drum Studio (5.90 × 3.60 × 2.90 m)</title>
+  <meta property="og:title" content="天花板吸音板、橫梁包覆與 45° 斜掛 3D / 2D 放樣圖 — Drum Studio" />
+  <meta property="og:description" content="6 片懸吊吸音雲（24 吊點垂降 18cm）＋ 橫梁 5cm 三面 ㄇ 字包覆 ＋ A1 頂角 10cm 45° 斜掛 3 片。" />
+  <link rel="stylesheet" href="./construction-style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="trade-page">
+  <header class="trade-header">
+    <div class="header-left">
+      <span class="trade-badge" style="background:#3b82f6">工種 04｜天花板吸音板</span>
+      <div class="header-titles">
+        <h1>天花板吸音雲、橫梁包覆與 A1 頂角 10 cm 斜掛放樣圖</h1>
+        <p>6 片懸吊吸音雲（24 吊點）＋ 橫梁 5 cm ㄇ 字包覆 ＋ 頂角 45° 斜掛（厚 10 cm × 3 片）</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="view-tabs">
+        <button class="view-tab" data-view="split">3D＋2D 並排</button>
+        <button class="view-tab" data-view="3d">3D 檢視</button>
+        <button class="view-tab" data-view="2d">2D 放樣圖</button>
+      </div>
+      <a class="nav-link-btn" href="./index.html">全部工種</a>
+    </div>
+  </header>
+
+  <div class="trade-workspace">
+    <aside class="trade-sidebar">
+      <div class="spec-card">
+        <h2>工項規格總表</h2>
+        <table class="spec-table">
+          <tr><th>懸吊吸音雲</th><td>6 片（120 × 60 × 5 cm），2 排 × 3 片，長邊沿 X 軸</td></tr>
+          <tr><th>懸吊垂降</th><td>四角鋼索垂降 18 cm（板底離地 267 cm，共 24 孔）</td></tr>
+          <tr><th>總範圍</th><td>x = 205 ~ 450 cm、y = 88 ~ 272 cm（離主軌 18 cm）</td></tr>
+          <tr><th>橫梁包覆</th><td>正／底／背三面 5 cm ㄇ 字包覆（包覆後梁底高 250.5 cm）</td></tr>
+          <tr><th>頂角 45° 斜掛</th><td>3 片（60 × 118~120 × <strong>10 cm 厚</strong>），前緣 x = 540.5 cm</td></tr>
+          <tr><th>凹槽淨空帶</th><td>x = 493.0 ~ 540.5 cm（淨寬 47.5 cm 供 x = 520 cm 短軌）</td></tr>
+        </table>
+      </div>
+
+      <div class="spec-card">
+        <h2>6 片吸音雲中心與邊界座標（由 A2 / B1 量測）</h2>
+        <table class="spec-table" id="clouds-table"></table>
+      </div>
+
+      <div class="spec-card">
+        <h2>3D 視角與參考圖層</h2>
+        <div class="camera-bar">
+          <button class="cam-btn" data-cam="ceiling">仰視天花板</button>
+          <button class="cam-btn" data-cam="a1">近看橫梁與斜掛</button>
+          <button class="cam-btn" data-cam="iso">總覽等角</button>
+          <button class="cam-btn" data-cam="top">正上方俯視</button>
+        </div>
+        <div class="toggle-list" style="margin-top:10px;">
+          <label class="toggle-item"><input type="checkbox" id="chk-layer-elec" checked /> 顯示軌道燈避讓線（參考）</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-autohide" checked /> 自動透明化近側牆面</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-labels" checked /> 顯示 3D 標註</label>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h2>施工注意事項</h2>
+        <ul class="spec-list" id="notes-list"></ul>
+      </div>
+    </aside>
+
+    <main class="trade-stage stage-mode-split" id="trade-stage">
+      <div class="pane-3d">
+        <canvas id="canvas-3d"></canvas>
+        <div class="floating-badge">
+          <strong>3D 天花板吸音系統（藍色為本工種，橘灰線為軌道燈避讓參考）</strong>
+          <span>建議切換「仰視天花板」或「近看橫梁與斜掛」檢視細部結構</span>
+        </div>
+        <div class="floating-legend">
+          <span class="legend-chip"><span class="legend-dot" style="background:#3b82f6"></span>吸音雲 5cm × 6</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#0ea5e9"></span>橫梁三面 5cm 包覆</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#2563eb"></span>A1 頂角 45° 斜掛 (10cm)</span>
+        </div>
+      </div>
+      <div class="pane-2d" id="pane-2d"></div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { CEILING_ACOUSTIC_SPEC } from './construction-data.js';
+    import { initTradePage } from './construction-engine.js';
+
+    document.getElementById('clouds-table').innerHTML = CEILING_ACOUSTIC_SPEC.clouds
+      .map((c) => {
+        const x0 = Math.round((c.cx - 0.6) * 100);
+        const x1 = Math.round((c.cx + 0.6) * 100);
+        const y0 = Math.round((c.cy - 0.3) * 100);
+        const y1 = Math.round((c.cy + 0.3) * 100);
+        return `<tr><th>${c.id}</th><td>X: ${x0}~${x1} cm｜Y: ${y0}~${y1} cm</td></tr>`;
+      })
+      .join('');
+    document.getElementById('notes-list').innerHTML = CEILING_ACOUSTIC_SPEC.notes.map((n) => `<li>${n}</li>`).join('');
+    initTradePage({ mode: 'ceiling-acoustic', defaultCamera: 'ceiling' });
+  </script>
+</body>
+</html>

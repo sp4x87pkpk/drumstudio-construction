@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>水電與軌道燈放樣圖 — Drum Studio (5.90 × 3.60 × 2.90 m)</title>
+  <meta property="og:title" content="水電與軌道燈 3D / 2D 放樣施工圖 — Drum Studio" />
+  <meta property="og:description" content="全室明管配置、主雙軌 y=70/290cm、梁後短軌 x=520cm、入口 B2 三迴路開關、6 組 110V 插座與冷氣 220V。" />
+  <link rel="stylesheet" href="./construction-style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="trade-page">
+  <header class="trade-header">
+    <div class="header-left">
+      <span class="trade-badge" style="background:#d97706">工種 02｜水電與軌道燈</span>
+      <div class="header-titles">
+        <h1>全室明管、軌道燈、開關與插座放樣圖</h1>
+        <p>三迴路軌道照明 ＋ 入口 B2 開關 ＋ 6 組 110V 接地插座 ＋ 冷氣 220V 專插</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="view-tabs">
+        <button class="view-tab" data-view="split">3D＋2D 並排</button>
+        <button class="view-tab" data-view="3d">3D 檢視</button>
+        <button class="view-tab" data-view="2d">2D 放樣圖</button>
+      </div>
+      <a class="nav-link-btn" href="./index.html">全部工種</a>
+    </div>
+  </header>
+
+  <div class="trade-workspace">
+    <aside class="trade-sidebar">
+      <div class="spec-card">
+        <h2>天花板軌道定位（避開吸音雲 18 cm）</h2>
+        <table class="spec-table">
+          <tr><th>T1 主左軌</th><td>距 B1 左牆 70 cm，長 405 cm（x = 45 ~ 450 cm）</td></tr>
+          <tr><th>T2 主右軌</th><td>距 B2 右牆 70 cm，長 405 cm（x = 45 ~ 450 cm）</td></tr>
+          <tr><th>T3 梁後軌</th><td>距 A1 後牆 70 cm（x = 520 cm），橫向長 230 cm</td></tr>
+          <tr><th>SW1 開關</th><td>B2 牆距 A2 20 cm、離地 120 cm（三迴路獨立）</td></tr>
+        </table>
+      </div>
+
+      <div class="spec-card">
+        <h2>新增插座點位總表（全室明管）</h2>
+        <table class="spec-table" id="outlets-table"></table>
+      </div>
+
+      <div class="spec-card">
+        <h2>3D 視角與避讓參考圖層</h2>
+        <div class="camera-bar">
+          <button class="cam-btn" data-cam="iso">總覽等角</button>
+          <button class="cam-btn" data-cam="ceiling">仰視軌道</button>
+          <button class="cam-btn" data-cam="top">正上方俯視</button>
+          <button class="cam-btn" data-cam="b1">面向 B1 左牆</button>
+          <button class="cam-btn" data-cam="b2">面向 B2 右牆</button>
+          <button class="cam-btn" data-cam="a2">面向 A2 入口牆</button>
+        </div>
+        <div class="toggle-list" style="margin-top:10px;">
+          <label class="toggle-item"><input type="checkbox" id="chk-layer-cloud" checked /> 顯示天花板吸音板避讓區</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-layer-ac" checked /> 顯示冷氣室內機位置</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-layer-wallref" checked /> 顯示未來牆面吸音板（半透明）</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-autohide" checked /> 自動透明化近側牆面</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-labels" checked /> 顯示 3D 點位標註</label>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h2>施工注意事項</h2>
+        <ul class="spec-list" id="notes-list"></ul>
+      </div>
+    </aside>
+
+    <main class="trade-stage stage-mode-split" id="trade-stage">
+      <div class="pane-3d">
+        <canvas id="canvas-3d"></canvas>
+        <div class="floating-badge">
+          <strong>3D 水電與軌道燈定位（橘色為軌道與插座，紅色為三迴路開關）</strong>
+          <span>灰色半透明為天花板與牆面吸音板避讓參考</span>
+        </div>
+        <div class="floating-legend">
+          <span class="legend-chip"><span class="legend-dot" style="background:#d97706"></span>照明軌道條</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#ea580c"></span>110V 接地插座</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#0284c7"></span>冷氣 220V 電源</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#dc2626"></span>SW1 三迴路開關</span>
+        </div>
+      </div>
+      <div class="pane-2d" id="pane-2d"></div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { ELECTRICAL_SPEC } from './construction-data.js';
+    import { initTradePage } from './construction-engine.js';
+
+    document.getElementById('outlets-table').innerHTML = ELECTRICAL_SPEC.outlets
+      .map((o) => `<tr><th>${o.id}</th><td>${o.posText}<br/><span style="color:#64748b;font-size:11px;">${o.voltage} ${o.gangs}｜${o.usage}</span></td></tr>`)
+      .join('');
+    document.getElementById('notes-list').innerHTML = ELECTRICAL_SPEC.notes.map((n) => `<li>${n}</li>`).join('');
+    initTradePage({ mode: 'electrical', defaultCamera: 'iso' });
+  </script>
+</body>
+</html>

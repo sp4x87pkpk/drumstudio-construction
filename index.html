@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>施工單位 3D 放樣總控台 — Drum Studio (5.90 × 3.60 × 2.90 m)</title>
+  <meta property="og:title" content="Drum Studio 施工單位 3D 與 2D 放樣總控台" />
+  <meta property="og:description" content="油漆、水電軌道燈、冷氣、天花板吸音板、地板五大工種防碰撞 3D 總覽與專屬連結分發。" />
+  <link rel="stylesheet" href="./construction-style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="hub-page">
+  <div class="hub-container">
+    <section class="hub-hero">
+      <div>
+        <h1>Drum Studio 施工單位 3D / 2D 放樣總控台</h1>
+        <p>空間實測尺寸：5.90 m × 3.60 m × 2.90 m（6.42 坪）｜點選下方各工種「複製連結」即可直接傳給對應施工團隊</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="nav-link-btn" href="https://sp4x87pkpk.github.io/drumstudio/" target="_blank" rel="noopener">原空間設計基準 (Studio Layout)</a>
+        <a class="nav-link-btn" href="https://sp4x87pkpk.github.io/drumstudio/beam-acoustic-detail.html" target="_blank" rel="noopener">橫梁 45° 斜掛特寫</a>
+      </div>
+    </section>
+
+    <section class="hub-stage-box">
+      <div class="hub-stage-bar">
+        <strong>全工種防碰撞 3D 整合預覽（油漆＋水電明管／軌道＋冷氣＋天花板吸音板＋深色木地板）</strong>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <label class="toggle-item"><input type="checkbox" id="chk-elec" checked /> 水電軌道／插座</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-cloud" checked /> 天花板吸音板</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-ac" checked /> 冷氣室內機</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-wallref" /> 未來牆面吸音板參考</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-labels" checked /> 標註</label>
+        </div>
+      </div>
+      <div class="hub-3d-wrap">
+        <canvas id="hub-canvas"></canvas>
+        <div class="floating-badge">
+          <strong>座標基準（單位：cm）</strong>
+          <span>A2 入口牆 X=0 → A1 後牆 X=590｜B1 左牆 Y=0 → B2 右牆 Y=360｜天花板高 Z=290</span>
+        </div>
+        <div class="floating-legend">
+          <div class="camera-bar">
+            <button class="cam-btn" data-cam="iso">總覽等角</button>
+            <button class="cam-btn" data-cam="ceiling">仰視天花板</button>
+            <button class="cam-btn" data-cam="a2">正視 A2 入口牆</button>
+            <button class="cam-btn" data-cam="a1">正視 A1 後牆</button>
+            <button class="cam-btn" data-cam="b1">正視 B1 左牆</button>
+            <button class="cam-btn" data-cam="b2">正視 B2 右牆</button>
+            <button class="cam-btn" data-cam="top">正上方俯視</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="trade-grid" id="trade-grid"></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { TRADES } from './construction-data.js';
+    import { StudioConstructionViewer } from './construction-engine.js';
+
+    const viewer = new StudioConstructionViewer(document.getElementById('hub-canvas'), {
+      mode: 'all',
+      defaultCamera: 'iso',
+    });
+
+    document.getElementById('chk-elec').addEventListener('change', (e) => viewer.setLayerVisible('electrical', e.target.checked));
+    document.getElementById('chk-cloud').addEventListener('change', (e) => viewer.setLayerVisible('ceilingAcoustic', e.target.checked));
+    document.getElementById('chk-ac').addEventListener('change', (e) => viewer.setLayerVisible('ac', e.target.checked));
+    document.getElementById('chk-wallref').addEventListener('change', (e) => viewer.setLayerVisible('wallAcousticRef', e.target.checked));
+    document.getElementById('chk-labels').addEventListener('change', (e) => viewer.setShowLabels(e.target.checked));
+    document.querySelectorAll('.cam-btn').forEach((b) => b.addEventListener('click', () => viewer.setCameraPreset(b.dataset.cam)));
+
+    const ghBase = 'https://sp4x87pkpk.github.io/drumstudio-construction/';
+    const grid = document.getElementById('trade-grid');
+
+    TRADES.forEach((t) => {
+      const card = document.createElement('div');
+      card.className = 'trade-card';
+      card.innerHTML = `
+        <div class="trade-card-top">
+          <span class="trade-order" style="background:${t.accent}">工種 ${t.order}</span>
+          <span class="trade-timing">${t.timing}</span>
+        </div>
+        <h3>${t.title}</h3>
+        <p>${t.subtitle}</p>
+        <div class="trade-card-actions">
+          <a class="btn-primary" href="./${t.file}">開啟施工 3D / 2D 圖</a>
+          <button class="btn-secondary" data-url="${ghBase}${t.file}">複製 GitHub Pages 連結</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    grid.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-url]');
+      if (!btn) return;
+      const url = btn.dataset.url;
+      try {
+        await navigator.clipboard.writeText(url);
+        const orig = btn.textContent;
+        btn.textContent = '已複製連結';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      } catch {
+        window.prompt('請複製以下連結傳給施工單位：', url);
+      }
+    });
+  </script>
+</body>
+</html>

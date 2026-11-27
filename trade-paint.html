@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>油漆工程施工圖 — Drum Studio (5.90 × 3.60 × 2.90 m)</title>
+  <meta property="og:title" content="油漆工程 3D / 2D 分色施工圖 — Drum Studio" />
+  <meta property="og:description" content="天花板與橫梁莫蘭迪藍 N206-6、四面實牆百合白 #4092、A1/A2 木板封門窗不上漆。" />
+  <link rel="stylesheet" href="./construction-style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="trade-page">
+  <header class="trade-header">
+    <div class="header-left">
+      <span class="trade-badge" style="background:#4a7082">工種 01｜油漆工程</span>
+      <div class="header-titles">
+        <h1>全室牆面與天花板分色施工圖</h1>
+        <p>尺寸 590 × 360 × 290 cm｜一次施工完畢（木板封門窗不上漆）</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="view-tabs">
+        <button class="view-tab" data-view="split">3D＋2D 並排</button>
+        <button class="view-tab" data-view="3d">3D 檢視</button>
+        <button class="view-tab" data-view="2d">2D 放樣圖</button>
+      </div>
+      <a class="nav-link-btn" href="./index.html">全部工種</a>
+    </div>
+  </header>
+
+  <div class="trade-workspace">
+    <aside class="trade-sidebar">
+      <div class="spec-card">
+        <h2>指定漆料與分色對照</h2>
+        <div class="swatch-row">
+          <div class="swatch-chip" style="background:#7896A3"></div>
+          <div class="swatch-info">
+            <strong>天花板＋兩根水泥橫梁</strong>
+            <span>虹牌 450 電腦調色 2232 色卡 N206-6 莫蘭迪藍（約 26.8 m²）</span>
+          </div>
+        </div>
+        <div class="swatch-row">
+          <div class="swatch-chip" style="background:#F3EEE1"></div>
+          <div class="swatch-info">
+            <strong>四面水泥實牆（B1、B2、A1/A2 實牆區）</strong>
+            <span>虹牌 450 平光 #4092 百合白（約 41.2 m²）</span>
+          </div>
+        </div>
+        <div class="swatch-row">
+          <div class="swatch-chip" style="background:repeating-linear-gradient(45deg,#e5d0b5,#e5d0b5 5px,#c98d6b 5px,#c98d6b 7px)"></div>
+          <div class="swatch-info">
+            <strong>A1／A2 原木板封門窗（不上漆）</strong>
+            <span>斜線區域免塗刷，未來直接以客製吸音板滿蓋（約 11.4 m²）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h2>3D 視角切換</h2>
+        <div class="camera-bar">
+          <button class="cam-btn" data-cam="iso">總覽等角</button>
+          <button class="cam-btn" data-cam="ceiling">仰視天花板</button>
+          <button class="cam-btn" data-cam="a2">面向 A2 入口牆</button>
+          <button class="cam-btn" data-cam="a1">面向 A1 後牆</button>
+          <button class="cam-btn" data-cam="b1">面向 B1 左牆</button>
+          <button class="cam-btn" data-cam="b2">面向 B2 右牆</button>
+        </div>
+        <div class="toggle-list" style="margin-top:10px;">
+          <label class="toggle-item"><input type="checkbox" id="chk-autohide" checked /> 自動透明化近側牆面</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-labels" checked /> 顯示 3D 分色標註</label>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h2>施工注意事項</h2>
+        <ul class="spec-list" id="notes-list"></ul>
+      </div>
+    </aside>
+
+    <main class="trade-stage stage-mode-split" id="trade-stage">
+      <div class="pane-3d">
+        <canvas id="canvas-3d"></canvas>
+        <div class="floating-badge">
+          <strong>3D 分色預覽（拖曳旋轉、滾輪縮放）</strong>
+          <span>斜線區域為 A1 / A2 木板封門窗（不上漆）</span>
+        </div>
+        <div class="floating-legend">
+          <span class="legend-chip"><span class="legend-dot" style="background:#7896A3"></span>莫蘭迪藍 N206-6</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#F3EEE1"></span>百合白 #4092</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#d8be9e"></span>木板封板（不上漆）</span>
+        </div>
+      </div>
+      <div class="pane-2d" id="pane-2d"></div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { PAINT_SPEC } from './construction-data.js';
+    import { initTradePage } from './construction-engine.js';
+
+    document.getElementById('notes-list').innerHTML = PAINT_SPEC.notes.map((n) => `<li>${n}</li>`).join('');
+    initTradePage({ mode: 'paint', defaultCamera: 'iso' });
+  </script>
+</body>
+</html>

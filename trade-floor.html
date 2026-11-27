@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>地板工程放樣圖 — Drum Studio (5.90 × 3.60 m / 6.42 坪)</title>
+  <meta property="og:title" content="地板工程 3D / 2D 放樣施工圖 — Drum Studio" />
+  <meta property="og:description" content="淨尺寸 590 × 360 cm（6.42 坪），紐約老宅深色木地板長向鋪設與門檻收邊。" />
+  <link rel="stylesheet" href="./construction-style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="trade-page">
+  <header class="trade-header">
+    <div class="header-left">
+      <span class="trade-badge" style="background:#7c4a2d">工種 05｜地板工程</span>
+      <div class="header-titles">
+        <h1>全室深色木地板長向鋪設放樣圖</h1>
+        <p>淨尺寸 590 × 360 cm（21.24 m² / 6.42 坪）｜所有高空工程完工後最後進場</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="view-tabs">
+        <button class="view-tab" data-view="split">3D＋2D 並排</button>
+        <button class="view-tab" data-view="3d">3D 檢視</button>
+        <button class="view-tab" data-view="2d">2D 放樣圖</button>
+      </div>
+      <a class="nav-link-btn" href="./index.html">全部工種</a>
+    </div>
+  </header>
+
+  <div class="trade-workspace">
+    <aside class="trade-sidebar">
+      <div class="spec-card">
+        <h2>地板施工規格</h2>
+        <table class="spec-table">
+          <tr><th>空間淨尺寸</th><td>長 590 cm × 寬 360 cm（矩形無隔間）</td></tr>
+          <tr><th>實鋪淨面積</th><td>21.24 m²（6.42 坪）</td></tr>
+          <tr><th>建議採購量</th><td>7.0 ~ 7.2 坪（含約 10% 裁切損耗）</td></tr>
+          <tr><th>鋪設方向</th><td>長向鋪設（沿 590 cm，從 A2 入口往 A1 延伸）</td></tr>
+          <tr><th>風格與材質</th><td>紐約老宅深胡桃木／煙燻橡木色系（超耐磨或 SPC 待定）</td></tr>
+          <tr><th>牆邊收邊</th><td>待現場確認（6~8 cm 踢腳板或深色矽利康）</td></tr>
+          <tr><th>門口收邊</th><td>A2 入口鋁門為外開 90°，不影響室內完成面高度</td></tr>
+        </table>
+      </div>
+
+      <div class="spec-card">
+        <h2>3D 視角切換</h2>
+        <div class="camera-bar">
+          <button class="cam-btn" data-cam="iso">總覽等角</button>
+          <button class="cam-btn" data-cam="top">正上方俯視</button>
+          <button class="cam-btn" data-cam="a2">查看 A2 門檻</button>
+          <button class="cam-btn" data-cam="a1">查看 A1 封門底緣</button>
+        </div>
+        <div class="toggle-list" style="margin-top:10px;">
+          <label class="toggle-item"><input type="checkbox" id="chk-autohide" checked /> 自動透明化近側牆面</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-labels" checked /> 顯示 3D 標註</label>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h2>施工注意事項</h2>
+        <ul class="spec-list" id="notes-list"></ul>
+      </div>
+    </aside>
+
+    <main class="trade-stage stage-mode-split" id="trade-stage">
+      <div class="pane-3d">
+        <canvas id="canvas-3d"></canvas>
+        <div class="floating-badge">
+          <strong>3D 深色木地板長向鋪設預覽</strong>
+          <span>搭配天花板莫蘭迪藍與百合白實牆之整體視覺基準</span>
+        </div>
+        <div class="floating-legend">
+          <span class="legend-chip"><span class="legend-dot" style="background:#5A3E2B"></span>深色木地板（長向）</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#dc2626"></span>A2 外開門檻收邊</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#0284c7"></span>A1 鋁門底緣收邊</span>
+        </div>
+      </div>
+      <div class="pane-2d" id="pane-2d"></div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { FLOOR_SPEC } from './construction-data.js';
+    import { initTradePage } from './construction-engine.js';
+
+    document.getElementById('notes-list').innerHTML = FLOOR_SPEC.notes.map((n) => `<li>${n}</li>`).join('');
+    initTradePage({ mode: 'floor', defaultCamera: 'iso' });
+  </script>
+</body>
+</html>
