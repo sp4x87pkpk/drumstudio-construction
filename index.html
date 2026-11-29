@@ -32,7 +32,7 @@
           <label class="toggle-item"><input type="checkbox" id="chk-elec" checked /> 水電軌道／插座</label>
           <label class="toggle-item"><input type="checkbox" id="chk-cloud" checked /> 天花板吸音板</label>
           <label class="toggle-item"><input type="checkbox" id="chk-ac" checked /> 冷氣室內機</label>
-          <label class="toggle-item"><input type="checkbox" id="chk-wallref" /> 未來牆面吸音板參考</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-wallref" checked /> 牆面吸音板</label>
           <label class="toggle-item"><input type="checkbox" id="chk-labels" checked /> 標註</label>
         </div>
       </div>
@@ -69,6 +69,7 @@
       mode: 'all',
       defaultCamera: 'iso',
     });
+    viewer.setLayerVisible('wallAcousticRef', true);
 
     document.getElementById('chk-elec').addEventListener('change', (e) => viewer.setLayerVisible('electrical', e.target.checked));
     document.getElementById('chk-cloud').addEventListener('change', (e) => viewer.setLayerVisible('ceilingAcoustic', e.target.checked));

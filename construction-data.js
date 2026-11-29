@@ -272,6 +272,46 @@ export const CEILING_ACOUSTIC_SPEC = {
   ],
 };
 
+export const WALL_ACOUSTIC_SPEC = {
+  standardGap: 0.075, // 7.5cm air gap for standard 60x120x5cm panels
+  customGap: 0.02,    // 2cm offset for custom sealed door/window panels
+  thickness: 0.05,
+  standardPanels: [
+    // B1 left wall x4 (60x120x5cm, z = 85..205cm, center z = 145cm)
+    { id: 'W-B1-1', wall: 'B1', x: 1.40, y: 0.00, z: 1.45, w: 0.60, h: 1.20 },
+    { id: 'W-B1-2', wall: 'B1', x: 2.45, y: 0.00, z: 1.45, w: 0.60, h: 1.20 },
+    { id: 'W-B1-3', wall: 'B1', x: 3.55, y: 0.00, z: 1.45, w: 0.60, h: 1.20 },
+    { id: 'W-B1-4', wall: 'B1', x: 4.35, y: 0.00, z: 1.45, w: 0.60, h: 1.20 },
+    // B2 right wall x4
+    { id: 'W-B2-1', wall: 'B2', x: 1.40, y: 3.60, z: 1.45, w: 0.60, h: 1.20 },
+    { id: 'W-B2-2', wall: 'B2', x: 2.45, y: 3.60, z: 1.45, w: 0.60, h: 1.20 },
+    { id: 'W-B2-3', wall: 'B2', x: 3.55, y: 3.60, z: 1.45, w: 0.60, h: 1.20 },
+    { id: 'W-B2-4', wall: 'B2', x: 4.35, y: 3.60, z: 1.45, w: 0.60, h: 1.20 },
+    // A1 left solid wall x1 (y = 5..65cm, z = 103.5..223.5cm)
+    { id: 'W-A1-L', wall: 'A1', x: 5.90, y: 0.35, z: 1.635, w: 0.60, h: 1.20 },
+    // A2 left solid wall x1 (y = 30..90cm, z = 80..200cm, 10cm clear below AC)
+    { id: 'W-A2-L', wall: 'A2', x: 0.00, y: 0.60, z: 1.40, w: 0.60, h: 1.20 },
+  ],
+  customPanels: [
+    // A1 rear wall (top trimmed to 247.6cm for A1 45-deg slant corner trap)
+    { id: 'C-A1-D1', wall: 'A1', label: 'A1 封門上板', yStart: 2.715, yEnd: 3.600, zStart: 1.238, zEnd: 2.476, wCm: 88.5, hCm: 123.8, color: '#5b8a72' },
+    { id: 'C-A1-D2', wall: 'A1', label: 'A1 封門下板', yStart: 2.715, yEnd: 3.600, zStart: 0.000, zEnd: 1.238, wCm: 88.5, hCm: 123.8, color: '#5b8a72' },
+    { id: 'C-A1-WR', wall: 'A1', label: 'A1 封窗右板', yStart: 1.800, yEnd: 2.715, zStart: 1.035, zEnd: 2.476, wCm: 91.5, hCm: 144.1, color: '#5b7fa6' },
+    { id: 'C-A1-WL', wall: 'A1', label: 'A1 封窗左板', yStart: 0.695, yEnd: 1.800, zStart: 1.035, zEnd: 2.476, wCm: 110.5, hCm: 144.1, color: '#4a909e' },
+    // A2 entrance wall
+    { id: 'C-A2-W1', wall: 'A2', label: 'A2 封窗左板', yStart: 1.200, yEnd: 1.950, zStart: 0.955, zEnd: 2.555, wCm: 75.0, hCm: 160.0, color: '#b87d56' },
+    { id: 'C-A2-W2', wall: 'A2', label: 'A2 封窗右板', yStart: 1.950, yEnd: 2.700, zStart: 0.955, zEnd: 2.555, wCm: 75.0, hCm: 160.0, color: '#b87d56' },
+    { id: 'C-A2-TR', wall: 'A2', label: 'A2 門上氣窗', yStart: 2.700, yEnd: 3.506, zStart: 2.065, zEnd: 2.560, wCm: 80.6, hCm: 49.5, color: '#8b7299' },
+  ],
+  notes: [
+    '常規牆面吸音板：共 10 片（單片 60 × 120 × 5 cm，離牆空腔 7.5 cm），分布為 B1 牆 4 片、B2 牆 4 片、A1 左實牆 1 片、A2 左實牆 1 片。',
+    'B1 與 B2 長牆定位：4 片中心距 A2 分別為 140、245、355、435 cm，板下緣離地 85 cm、上緣離地 205 cm（下方與 35 cm 插座淨距 50 cm）。',
+    'A2 左實牆定位：常規板水平範圍 y = 30 ~ 90 cm，垂直範圍離地 80 ~ 200 cm（上方距冷氣機底 210 cm 淨距 10 cm）。',
+    'A1 封門窗客製板（厚 5 cm，共 4 塊）：頂緣收至 z = 247.6 cm（對齊 A1 頂角 45° 斜掛下緣），含封門 88.5 × 123.8 cm × 2、封窗右 91.5 × 144.1 cm、封窗左 110.5 × 144.1 cm。',
+    'A2 封窗氣窗客製板（厚 5 cm，共 3 塊）：雙封窗 75.0 × 160.0 cm × 2（z = 95.5 ~ 255.5 cm）、門上氣窗 80.6 × 49.5 cm（z = 206.5 ~ 256.0 cm）。',
+  ],
+};
+
 export const FLOOR_SPEC = {
   color: '#5A3E2B',
   direction: '長向（沿 590.0 cm 縱深方向，A2 至 A1）',
@@ -344,8 +384,17 @@ export const TRADES = [
     timing: '座標與剖面尺寸',
   },
   {
-    key: 'floor',
+    key: 'wall-acoustic',
     order: '05',
+    title: '牆面吸音板',
+    subtitle: '常規板 60×120×5 cm 共 10 片（離牆 7.5 cm）＋ A1/A2 封門窗客製板 7 塊',
+    file: 'trade-wall-acoustic.html',
+    accent: '#5b8a72',
+    timing: '四面牆立面尺寸（17 片）',
+  },
+  {
+    key: 'floor',
+    order: '06',
     title: '地板工程',
     subtitle: '淨尺寸 590 × 360 cm（21.24 m² / 6.42 坪），深色木地板長向鋪設',
     file: 'trade-floor.html',

@@ -5,6 +5,7 @@ import {
   PAINT_SPEC,
   ELECTRICAL_SPEC,
   CEILING_ACOUSTIC_SPEC,
+  WALL_ACOUSTIC_SPEC,
   FLOOR_SPEC,
   AC_SPEC,
 } from './construction-data.js';
@@ -235,6 +236,11 @@ export class StudioConstructionViewer {
       this.setLayerVisible('ceilingAcoustic', true);
       this.setLayerVisible('ac', false);
       this.setLayerVisible('wallAcousticRef', false);
+    } else if (this.mode === 'wall-acoustic') {
+      this.setLayerVisible('electrical', true);      // reference for outlets/switches
+      this.setLayerVisible('ceilingAcoustic', true); // reference for A1 45-deg slant edge
+      this.setLayerVisible('ac', true);              // reference for A2 AC clearance
+      this.setLayerVisible('wallAcousticRef', true);
     } else if (this.mode === 'floor') {
       this.setLayerVisible('electrical', false);
       this.setLayerVisible('ceilingAcoustic', false);
@@ -737,20 +743,59 @@ export class StudioConstructionViewer {
 
   _buildWallAcousticRef() {
     const g = this.layers.wallAcousticRef;
-    const refMat = new THREE.MeshStandardMaterial({
-      color: '#94a3b8',
+    const isPrimary = this.mode === 'wall-acoustic';
+    const op = isPrimary ? 0.96 : 0.30;
+    const { standardGap, customGap, thickness, standardPanels, customPanels } = WALL_ACOUSTIC_SPEC;
+
+    const stdMat = new THREE.MeshStandardMaterial({
+      color: isPrimary ? '#7d8590' : '#94a3b8',
       roughness: 0.9,
-      transparent: true,
-      opacity: 0.28,
+      transparent: op < 1,
+      opacity: op,
+      depthWrite: op > 0.8,
     });
 
-    // A2 left wall acoustic panel (60x120x5cm) positioned z=0.80..2.00 (10cm below AC)
-    this._addBox(g, 0.05, 0.60, 1.20, 0.10, 0.60, 1.40, refMat, 0x64748b);
-    // B1 & B2 wall panels (4 each, z=0.85..2.05)
-    [1.10, 2.25, 3.40, 4.55].forEach((px) => {
-      this._addBox(g, 0.60, 0.05, 1.20, px, 0.10, 1.45, refMat, 0x64748b);
-      this._addBox(g, 0.60, 0.05, 1.20, px, STUDIO.W - 0.10, 1.45, refMat, 0x64748b);
+    // 10 standard wall panels (60 x 120 x 5 cm, 7.5 cm air gap)
+    standardPanels.forEach((p) => {
+      let sx, sy, cx, cy;
+      if (p.wall === 'B1') {
+        sx = p.w; sy = thickness; cx = p.x; cy = standardGap + thickness / 2;
+      } else if (p.wall === 'B2') {
+        sx = p.w; sy = thickness; cx = p.x; cy = STUDIO.W - standardGap - thickness / 2;
+      } else if (p.wall === 'A1') {
+        sx = thickness; sy = p.w; cx = STUDIO.L - standardGap - thickness / 2; cy = p.y;
+      } else {
+        sx = thickness; sy = p.w; cx = standardGap + thickness / 2; cy = p.y;
+      }
+      this._addBox(g, sx, sy, p.h, cx, cy, p.z, stdMat.clone(), isPrimary ? 0x334155 : 0x64748b, p.wall);
     });
+
+    // 7 custom door/window cover panels (5 cm thick, 2 cm offset)
+    customPanels.forEach((c) => {
+      const w = c.yEnd - c.yStart;
+      const h = c.zEnd - c.zStart;
+      const cy = (c.yStart + c.yEnd) / 2;
+      const cz = (c.zStart + c.zEnd) / 2;
+      const cx = c.wall === 'A1' ? STUDIO.L - customGap - thickness / 2 : customGap + thickness / 2;
+      const mat = new THREE.MeshStandardMaterial({
+        color: isPrimary ? c.color : '#94a3b8',
+        roughness: 0.9,
+        transparent: op < 1,
+        opacity: op,
+        depthWrite: op > 0.8,
+      });
+      this._addBox(g, thickness, w, h, cx, cy, cz, mat, isPrimary ? 0x1e293b : 0x64748b, c.wall);
+    });
+
+    if (isPrimary) {
+      this._addLabel('B1 常規板 × 4 (60×120×5cm)', 2.95, 0.25, 2.22, 'rgba(71, 85, 105, 0.92)');
+      this._addLabel('B2 常規板 × 4 (60×120×5cm)', 2.95, STUDIO.W - 0.25, 2.22, 'rgba(71, 85, 105, 0.92)');
+      this._addLabel('A1 封門 (88.5×123.8cm × 2)', STUDIO.L - 0.20, 3.16, 1.85, 'rgba(91, 138, 114, 0.94)');
+      this._addLabel('A1 封窗 (110.5 + 91.5 × 144.1cm)', STUDIO.L - 0.20, 1.70, 1.85, 'rgba(74, 144, 158, 0.94)');
+      this._addLabel('A2 封窗 (75×160cm × 2)', 0.20, 1.95, 1.85, 'rgba(184, 125, 86, 0.94)');
+      this._addLabel('A2 氣窗 (80.6×49.5cm)', 0.20, 3.10, 2.32, 'rgba(139, 114, 153, 0.94)');
+      this._addLabel('A2 左常規 (z=80~200cm)', 0.20, 0.60, 1.40, 'rgba(71, 85, 105, 0.92)');
+    }
   }
 
   _addLabel(text, x, y, z, bg, fg = '#ffffff', size = 24) {
@@ -888,6 +933,8 @@ export function renderBlueprints(mode, container) {
     container.innerHTML = buildElectricalBlueprints();
   } else if (mode === 'ceiling-acoustic') {
     container.innerHTML = buildCeilingAcousticBlueprints();
+  } else if (mode === 'wall-acoustic') {
+    container.innerHTML = buildWallAcousticBlueprints();
   } else if (mode === 'floor') {
     container.innerHTML = buildFloorBlueprints();
   } else if (mode === 'ac') {
@@ -1320,6 +1367,101 @@ function buildACBlueprints() {
   return (
     cardWrap('2D A2 入口牆正立面定位圖', '左側實心水泥牆寬 120 cm，標示梁底、機身與周邊淨距', elevSvg) +
     cardWrap('2D 俯視位置與周邊物件距離圖', '橘色虛線為主軌道（y = 70 / 290 cm）、灰色虛線為天花板吸音雲', planSvg)
+  );
+}
+
+// 6. WALL ACOUSTIC 2D Blueprints (4 wall elevations)
+function buildWallAcousticBlueprints() {
+  const es = 78; // 1m = 78px for A2 / A1 short walls
+  const shortSvg = `
+    <svg viewBox="0 0 740 315" xmlns="http://www.w3.org/2000/svg">
+      <!-- A2 Entrance Wall (left) -->
+      <g transform="translate(46, 38)">
+        <text x="${1.8 * es}" y="-14" text-anchor="middle" font-size="12" font-weight="700" fill="#18202c">A2 入口短牆立面（360 × 290 cm）</text>
+        <rect x="0" y="0" width="${3.6 * es}" height="${2.9 * es}" fill="#f8fafc" stroke="#18202c" stroke-width="1.8"/>
+        <!-- Beam A2 -->
+        <rect x="0" y="0" width="${3.6 * es}" height="${0.345 * es}" fill="#cbd5e1" stroke="#475569"/>
+        <!-- Door -->
+        <rect x="${2.7 * es}" y="${0.835 * es}" width="${0.9 * es}" height="${2.065 * es}" fill="#e2e8f0" stroke="#64748b"/>
+        <text x="${3.15 * es}" y="${1.9 * es}" text-anchor="middle" font-size="10" fill="#475569">入口鋁門</text>
+        <!-- AC reference -->
+        <rect x="${0.14 * es}" y="${0.50 * es}" width="${0.92 * es}" height="${0.30 * es}" fill="#e0f2fe" stroke="#0284c7" stroke-dasharray="4,2"/>
+        <text x="${0.60 * es}" y="${0.69 * es}" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">冷氣 (210~240)</text>
+        <!-- A2 Left standard panel (60x120, y=30..90, z=80..200) -->
+        <rect x="${0.30 * es}" y="${0.90 * es}" width="${0.60 * es}" height="${1.20 * es}" fill="#7d8590" fill-opacity="0.32" stroke="#334155" stroke-width="1.5"/>
+        <text x="${0.60 * es}" y="${1.46 * es}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">60×120</text>
+        <text x="${0.60 * es}" y="${1.64 * es}" text-anchor="middle" font-size="8.5" fill="#475569">z=80~200</text>
+        <!-- A2 Custom window x2 (75x160 each) -->
+        <rect x="${1.20 * es}" y="${0.345 * es}" width="${0.75 * es}" height="${1.60 * es}" fill="#b87d56" fill-opacity="0.32" stroke="#9a3412" stroke-width="1.5"/>
+        <rect x="${1.95 * es}" y="${0.345 * es}" width="${0.75 * es}" height="${1.60 * es}" fill="#b87d56" fill-opacity="0.32" stroke="#9a3412" stroke-width="1.5"/>
+        <text x="${1.575 * es}" y="${1.12 * es}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c2d12">75×160</text>
+        <text x="${2.325 * es}" y="${1.12 * es}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c2d12">75×160</text>
+        <!-- A2 Custom transom (80.6x49.5) -->
+        <rect x="${2.70 * es}" y="${0.34 * es}" width="${0.806 * es}" height="${0.495 * es}" fill="#8b7299" fill-opacity="0.36" stroke="#581c87" stroke-width="1.5"/>
+        <text x="${3.10 * es}" y="${0.62 * es}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4c1d95">80.6×49.5</text>
+        <text x="${1.80 * es}" y="${2.9 * es + 18}" text-anchor="middle" font-size="9.5" fill="#475569">A2 左常規板距冷氣機底 10 cm；封窗板 z = 95.5 ~ 255.5 cm</text>
+      </g>
+
+      <!-- A1 Rear Wall (right) -->
+      <g transform="translate(402, 38)">
+        <text x="${1.8 * es}" y="-14" text-anchor="middle" font-size="12" font-weight="700" fill="#18202c">A1 後封閉短牆立面（360 × 290 cm）</text>
+        <rect x="0" y="0" width="${3.6 * es}" height="${2.9 * es}" fill="#f8fafc" stroke="#18202c" stroke-width="1.8"/>
+        <!-- Top 45-deg slant corner shadow zone (z=247.6..290) -->
+        <rect x="0" y="0" width="${3.6 * es}" height="${0.424 * es}" fill="#dbeafe" stroke="#2563eb" stroke-dasharray="4,2"/>
+        <text x="${1.8 * es}" y="${0.25 * es}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">A1 頂角 45° 斜掛收邊線（z = 247.6 cm）</text>
+        <!-- A1 Left standard panel (60x120, y=5..65, z=103.5..223.5) -->
+        <rect x="${0.05 * es}" y="${0.665 * es}" width="${0.60 * es}" height="${1.20 * es}" fill="#7d8590" fill-opacity="0.32" stroke="#334155" stroke-width="1.5"/>
+        <text x="${0.35 * es}" y="${1.26 * es}" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">60×120</text>
+        <!-- A1 Custom window left (110.5 x 144.1) -->
+        <rect x="${0.695 * es}" y="${0.424 * es}" width="${1.105 * es}" height="${1.441 * es}" fill="#4a909e" fill-opacity="0.32" stroke="#0e7490" stroke-width="1.5"/>
+        <text x="${1.247 * es}" y="${1.15 * es}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#155e75">110.5×144.1</text>
+        <!-- A1 Custom window right (91.5 x 144.1) -->
+        <rect x="${1.800 * es}" y="${0.424 * es}" width="${0.915 * es}" height="${1.441 * es}" fill="#5b7fa6" fill-opacity="0.32" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="${2.257 * es}" y="${1.15 * es}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">91.5×144.1</text>
+        <!-- A1 Custom door x2 (88.5 x 123.8 each, z=0..247.6) -->
+        <rect x="${2.715 * es}" y="${0.424 * es}" width="${0.885 * es}" height="${1.238 * es}" fill="#5b8a72" fill-opacity="0.34" stroke="#166534" stroke-width="1.5"/>
+        <rect x="${2.715 * es}" y="${1.662 * es}" width="${0.885 * es}" height="${1.238 * es}" fill="#5b8a72" fill-opacity="0.34" stroke="#166534" stroke-width="1.5"/>
+        <text x="${3.157 * es}" y="${1.08 * es}" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">88.5×123.8</text>
+        <text x="${3.157 * es}" y="${2.32 * es}" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">88.5×123.8</text>
+        <text x="${1.80 * es}" y="${2.9 * es + 18}" text-anchor="middle" font-size="9.5" fill="#475569">A1 客製板厚 5 cm，頂緣齊平 z = 247.6 cm</text>
+      </g>
+    </svg>
+  `;
+
+  // B1 & B2 long wall elevation (590 x 290 cm)
+  const ls = 98;
+  const lx = 64;
+  const panelXs = [1.40, 2.45, 3.55, 4.35];
+  const longPanels = panelXs
+    .map(
+      (px, idx) => `
+      <rect x="${(px - 0.30) * ls}" y="${0.85 * ls * 0.55}" width="${0.60 * ls}" height="${1.20 * ls * 0.55}" fill="#7d8590" fill-opacity="0.32" stroke="#334155" stroke-width="1.5"/>
+      <text x="${px * ls}" y="${1.42 * ls * 0.55}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">#${idx + 1} (60×120)</text>
+      <text x="${px * ls}" y="${2.90 * ls * 0.55 + 15}" text-anchor="middle" font-size="9.5" fill="#334155">中心 ${Math.round(px * 100)} cm</text>
+    `
+    )
+    .join('');
+
+  const longSvg = `
+    <svg viewBox="0 0 700 225" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(${lx}, 26)">
+        <text x="0" y="-10" font-size="11.5" font-weight="700" fill="#18202c">B1 左長牆 ／ B2 右長牆對稱立面（長 590 × 高 290 cm，各 4 片常規板離牆 7.5 cm）</text>
+        <rect x="0" y="0" width="${5.90 * ls}" height="${2.90 * ls * 0.55}" fill="#f8fafc" stroke="#18202c" stroke-width="1.8"/>
+        <!-- Beam A1 end section -->
+        <rect x="${4.615 * ls}" y="0" width="${0.265 * ls}" height="${0.345 * ls * 0.55}" fill="#cbd5e1" stroke="#64748b"/>
+        <!-- Outlet height reference line z=35cm -->
+        <line x1="0" y1="${2.55 * ls * 0.55}" x2="${5.90 * ls}" y2="${2.55 * ls * 0.55}" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="${5.84 * ls}" y="${2.55 * ls * 0.55 - 4}" text-anchor="end" font-size="9" fill="#c2410c">插座中心線 z = 35 cm（距板底 50 cm）</text>
+        ${longPanels}
+        ${dimLine(0, 0.85 * ls * 0.55, 0, 2.05 * ls * 0.55, '高 120cm', -12, '#334155')}
+        ${dimLine(0, 2.05 * ls * 0.55, 0, 2.90 * ls * 0.55, '離地 85cm', -12, '#334155')}
+      </g>
+    </svg>
+  `;
+
+  return (
+    cardWrap('2D A2 入口牆與 A1 後封牆立面尺寸圖', '標示 7 塊客製封門窗板與 2 片左實牆常規板（單位：cm）', shortSvg) +
+    cardWrap('2D B1 / B2 長牆對稱立面尺寸圖', '左右長牆各 4 片 60 × 120 × 5 cm（離牆 7.5 cm），中心距 A2 入口牆量測', longSvg)
   );
 }
 

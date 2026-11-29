@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>牆面吸音板尺寸圖 — Drum Studio (5.90 × 3.60 × 2.90 m)</title>
+  <meta property="og:title" content="牆面吸音板 3D / 2D 立面尺寸圖 — Drum Studio" />
+  <meta property="og:description" content="常規板 60×120×5 cm 共 10 片（離牆 7.5 cm）＋ A1/A2 封門窗客製板 7 塊尺寸與定位。" />
+  <link rel="stylesheet" href="./construction-style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="trade-page">
+  <header class="trade-header">
+    <div class="header-left">
+      <select class="trade-switcher" aria-label="切換工種" style="background-color:#5b8a72" onchange="if(this.value)location.href=this.value">
+        <option value="./index.html">總覽｜全部工種放樣</option>
+        <option value="./trade-paint.html">工種 01｜油漆工程</option>
+        <option value="./trade-electrical.html">工種 02｜水電與軌道燈</option>
+        <option value="./trade-ac.html">工種 03｜冷氣工程</option>
+        <option value="./trade-ceiling-acoustic.html">工種 04｜天花板吸音板</option>
+        <option value="./trade-wall-acoustic.html" selected>工種 05｜牆面吸音板</option>
+        <option value="./trade-floor.html">工種 06｜地板工程</option>
+      </select>
+      <div class="header-titles">
+        <h1>四面牆吸音板立面尺寸與座標圖</h1>
+        <p>常規板 60 × 120 × 5 cm（共 10 片，離牆 7.5 cm）＋ 封門窗客製板 5 cm（共 7 塊）</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="view-tabs">
+        <button class="view-tab" data-view="split">3D＋2D 並排</button>
+        <button class="view-tab" data-view="3d">3D 檢視</button>
+        <button class="view-tab" data-view="2d">2D 放樣圖</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="trade-workspace">
+    <aside class="trade-sidebar">
+      <div class="spec-card">
+        <h2>常規牆面吸音板（60 × 120 × 5 cm，共 10 片）</h2>
+        <table class="spec-table">
+          <tr><th>B1 左長牆</th><td>4 片｜中心 x = 140 / 245 / 355 / 435 cm，z = 85 ~ 205 cm</td></tr>
+          <tr><th>B2 右長牆</th><td>4 片｜中心 x = 140 / 245 / 355 / 435 cm，z = 85 ~ 205 cm</td></tr>
+          <tr><th>A1 左實牆</th><td>1 片｜y = 5 ~ 65 cm，z = 103.5 ~ 223.5 cm</td></tr>
+          <tr><th>A2 左實牆</th><td>1 片｜y = 30 ~ 90 cm，z = 80 ~ 200 cm（距冷氣底 10 cm）</td></tr>
+          <tr><th>離牆距離</th><td>7.5 cm</td></tr>
+        </table>
+      </div>
+
+      <div class="spec-card">
+        <h2>A1 / A2 客製封門窗板（厚 5 cm，共 7 塊）</h2>
+        <table class="spec-table" id="custom-table"></table>
+      </div>
+
+      <div class="spec-card">
+        <h2>3D 視角與周邊參考圖層</h2>
+        <div class="camera-bar">
+          <button class="cam-btn" data-cam="iso">總覽等角</button>
+          <button class="cam-btn" data-cam="a1">面向 A1 後牆</button>
+          <button class="cam-btn" data-cam="a2">面向 A2 入口牆</button>
+          <button class="cam-btn" data-cam="b1">面向 B1 左牆</button>
+          <button class="cam-btn" data-cam="b2">面向 B2 右牆</button>
+        </div>
+        <div class="toggle-list" style="margin-top:10px;">
+          <label class="toggle-item"><input type="checkbox" id="chk-layer-ac" checked /> 顯示冷氣室內機位置</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-layer-cloud" checked /> 顯示天花板 45° 斜掛收邊</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-layer-elec" checked /> 顯示插座與開關位置</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-autohide" checked /> 自動透明化近側牆面</label>
+          <label class="toggle-item"><input type="checkbox" id="chk-labels" checked /> 顯示 3D 尺寸標註</label>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h2>尺寸與邊界規格</h2>
+        <ul class="spec-list" id="notes-list"></ul>
+      </div>
+    </aside>
+
+    <main class="trade-stage stage-mode-split" id="trade-stage">
+      <div class="pane-3d">
+        <canvas id="canvas-3d"></canvas>
+        <div class="floating-badge">
+          <strong>3D 牆面吸音板分色定位（共 17 片）</strong>
+          <span>灰色為 60 × 120 cm 常規板，彩色為 A1 / A2 封門窗客製板</span>
+        </div>
+        <div class="floating-legend">
+          <span class="legend-chip"><span class="legend-dot" style="background:#7d8590"></span>常規 60×120 (10片)</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#5b8a72"></span>A1 封門 (×2)</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#4a909e"></span>A1 封窗 (×2)</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#b87d56"></span>A2 封窗 (×2)</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#8b7299"></span>A2 氣窗 (×1)</span>
+        </div>
+      </div>
+      <div class="pane-2d" id="pane-2d"></div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { WALL_ACOUSTIC_SPEC } from './construction-data.js';
+    import { initTradePage } from './construction-engine.js';
+
+    document.getElementById('custom-table').innerHTML = WALL_ACOUSTIC_SPEC.customPanels
+      .map((c) => `<tr><th>${c.label}</th><td>${c.wCm} × ${c.hCm} × 5 cm（z = ${Math.round(c.zStart * 1000) / 10} ~ ${Math.round(c.zEnd * 1000) / 10} cm）</td></tr>`)
+      .join('');
+    document.getElementById('notes-list').innerHTML = WALL_ACOUSTIC_SPEC.notes.map((n) => `<li>${n}</li>`).join('');
+    initTradePage({ mode: 'wall-acoustic', defaultCamera: 'iso' });
+  </script>
+</body>
+</html>

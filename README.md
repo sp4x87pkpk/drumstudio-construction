@@ -9,7 +9,8 @@
 - **02 水電與軌道燈**：https://sp4x87pkpk.github.io/drumstudio-construction/trade-electrical.html
 - **03 冷氣工程**：https://sp4x87pkpk.github.io/drumstudio-construction/trade-ac.html
 - **04 天花板吸音板**：https://sp4x87pkpk.github.io/drumstudio-construction/trade-ceiling-acoustic.html
-- **05 地板工程**：https://sp4x87pkpk.github.io/drumstudio-construction/trade-floor.html
+- **05 牆面吸音板**：https://sp4x87pkpk.github.io/drumstudio-construction/trade-wall-acoustic.html
+- **06 地板工程**：https://sp4x87pkpk.github.io/drumstudio-construction/trade-floor.html
 
 ## 檔案架構
 
