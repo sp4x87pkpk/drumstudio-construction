@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工種 02｜水電與軌道燈放樣需求表（590 × 360 × 290 cm）</title>
+  <style>
+    :root {
+      --bg: #f5f6f7;
+      --paper: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --line-light: #e5e7eb;
+      --track: #111827;
+      --outlet: #c2410c;
+      --outlet-bg: #fff7ed;
+      --switch: #b91c1c;
+      --ac: #0369a1;
+      --mono: "JetBrains Mono", Consolas, monospace;
+      --sans: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .topbar .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-family: var(--mono);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 18px auto 36px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fafafa;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .card-head .unit {
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 14px 16px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi {
+      border: 1px solid var(--line-light);
+      border-radius: 5px;
+      padding: 10px 12px;
+      background: #fcfcfc;
+    }
+
+    .kpi .k {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .kpi .v {
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--mono);
+      margin-top: 2px;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.drawing {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #ffffff;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-light);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .lg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lg-dot {
+      width: 14px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .tables-grid { grid-template-columns: 1fr; }
+    }
+
+    table.spec {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.spec th,
+    table.spec td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line-light);
+      vertical-align: middle;
+    }
+
+    table.spec th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #fafafa;
+      white-space: nowrap;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    .code-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .tag-outlet { background: var(--outlet-bg); color: var(--outlet); border: 1px solid #fdba74; }
+    .tag-switch { background: #fef2f2; color: var(--switch); border: 1px solid #fca5a5; }
+    .tag-track  { background: #f3f4f6; color: var(--track); border: 1px solid #9ca3af; }
+    .tag-ac     { background: #f0f9ff; color: var(--ac); border: 1px solid #bae6fd; }
+
+    .elev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .elev-grid { grid-template-columns: 1fr; }
+    }
+
+    .elev-box {
+      border: 1px solid var(--line-light);
+      border-radius: 5px;
+      padding: 10px;
+      background: #ffffff;
+    }
+
+    .elev-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .notes {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .notes li + li { margin-top: 4px; }
+
+    @media print {
+      body { background: #ffffff; font-size: 12px; }
+      .topbar { position: static; border-bottom: 1.5px solid #111827; padding: 8px 0; }
+      .actions { display: none; }
+      .page { margin: 8px 0; padding: 0; max-width: none; gap: 10px; }
+      .card { break-inside: avoid; border-color: #9ca3af; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>水電與軌道燈放樣需求表（最新版）</h1>
+      <div class="sub">室內淨尺寸：長 590 cm × 寬 360 cm × 高 290 cm ｜ 全室水泥牆面明管配置</div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" onclick="location.href='./trade-electrical.html'">檢視舊版對照</button>
+      <button type="button" class="btn" onclick="window.print()">列印 A4 ／ 存 PDF</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 1. Quick KPI strip -->
+    <section class="summary-strip">
+      <div class="kpi">
+        <div class="k">燈光開關迴路</div>
+        <div class="v">1 組單迴路（SW1）</div>
+      </div>
+      <div class="kpi">
+        <div class="k">明裝軌道總數</div>
+        <div class="v">3 條（405×2 ＋ 240 cm）</div>
+      </div>
+      <div class="kpi">
+        <div class="k">110V 新增插座</div>
+        <div class="v">5 組（統一雙孔接地）</div>
+      </div>
+      <div class="kpi">
+        <div class="k">冷氣預留位置</div>
+        <div class="v">A1 置中（離頂 15 cm）</div>
+      </div>
+    </section>
+
+    <!-- 2. Top-down Layout Blueprint -->
+    <section class="card">
+      <div class="card-head">
+        <h2>一、平面放樣總圖（軌道、開關、插座座標）</h2>
+        <span class="unit">單位：cm ｜ 左 A2 入口牆（x=0）→ 右 A1 後牆（x=590）｜ 上 B1 左牆（y=0）→ 下 B2 右牆（y=360）</span>
+      </div>
+      <div class="card-body">
+        <div class="svg-wrap" id="plan-svg"></div>
+        <div class="legend">
+          <span class="lg-item"><span class="lg-dot" style="background:#111827;"></span>明裝軌道（T1 / T2 / T3，全部併接單迴路 SW1）</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#c2410c;"></span>110V 雙孔接地插座（P1–P5，中心統一離地 35 cm）</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#b91c1c;"></span>SW1 新設單迴路開關（離地 120 cm）</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#e0f2fe;border:1.5px dashed #0369a1;"></span>冷氣安裝預留區（A1 置中 y=134~226 cm，離頂 15 cm）</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#f3f4f6;border:1px dashed #9ca3af;"></span>水泥橫梁與天花避讓參考範圍</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Objective Spec Tables -->
+    <section class="tables-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>二、明裝軌道與開關規格表</h2>
+          <span class="unit">單迴路控制 · 霧面黑明裝軌道</span>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <table class="spec">
+            <thead>
+              <tr><th>編號</th><th>定位基準</th><th>起點 → 終點（長度）</th><th>迴路</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-tag tag-track">T1</span></td>
+                <td>距 B1 左牆 <span class="mono">65 cm</span></td>
+                <td class="mono">距 A2 50 → 455 cm（長 405 cm）</td>
+                <td>單迴路</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag tag-track">T2</span></td>
+                <td>距 B2 右牆 <span class="mono">65 cm</span></td>
+                <td class="mono">距 A2 50 → 455 cm（長 405 cm）</td>
+                <td>單迴路</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag tag-track">T3</span></td>
+                <td>距 A1 後牆 <span class="mono">70 cm</span></td>
+                <td class="mono">距 B1 60 → 300 cm（長 240 cm）</td>
+                <td>單迴路</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag tag-switch">SW1</span></td>
+                <td>B2 右牆（新設）</td>
+                <td class="mono">距 A2 20 cm ／ 離地 120 cm</td>
+                <td>單切總開關</td>
+              </tr>
+              <tr>
+                <td><span class="mono" style="color:#6b7280;">SW-OLD</span></td>
+                <td>B2 右牆（既有現況）</td>
+                <td class="mono">距 A2 295 cm ／ 離地 120 cm</td>
+                <td>現況標示</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>三、110V 插座點位規格表（5 組）</h2>
+          <span class="unit">統一離地 35 cm · 雙孔接地</span>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <table class="spec">
+            <thead>
+              <tr><th>編號</th><th>牆面</th><th>水平距離</th><th>離地高度</th><th>電壓／規格</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-tag tag-outlet">P1</span></td>
+                <td>A2 入口牆</td>
+                <td class="mono">距 B1 左牆 60 cm</td>
+                <td class="mono">35 cm</td>
+                <td>110V 雙孔接地</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag tag-outlet">P2</span></td>
+                <td>B1 左長牆</td>
+                <td class="mono">距 A2 入口牆 244 cm</td>
+                <td class="mono">35 cm</td>
+                <td>110V 雙孔接地</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag tag-outlet">P3</span></td>
+                <td>B1 左長牆</td>
+                <td class="mono">距 A2 入口牆 460 cm</td>
+                <td class="mono">35 cm</td>
+                <td>110V 雙孔接地</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag tag-outlet">P4</span></td>
+                <td>B2 右長牆</td>
+                <td class="mono">距 A2 入口牆 270 cm</td>
+                <td class="mono">35 cm</td>
+                <td>110V 雙孔接地</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag tag-outlet">P5</span></td>
+                <td>B2 右長牆</td>
+                <td class="mono">距 A2 入口牆 455 cm</td>
+                <td class="mono">35 cm</td>
+                <td>110V 雙孔接地</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Wall Elevation Quick Reference for Outlet & Switch Marking -->
+    <section class="card">
+      <div class="card-head">
+        <h2>四、各牆面開關與插座放樣立面圖（捲尺量測基準）</h2>
+        <span class="unit">面對各牆面之水平距離與離地高度（cm）</span>
+      </div>
+      <div class="card-body">
+        <div class="elev-grid">
+          <div class="elev-box">
+            <h3>A2 入口牆（寬 360 × 高 290 cm）</h3>
+            <div id="elev-a2"></div>
+          </div>
+          <div class="elev-box">
+            <h3>B1 左長牆（寬 590 × 高 290 cm）</h3>
+            <div id="elev-b1"></div>
+          </div>
+          <div class="elev-box">
+            <h3>B2 右長牆（寬 590 × 高 290 cm）</h3>
+            <div id="elev-b2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function el(tag, attrs = {}, text = '') {
+      const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      if (text !== '') n.textContent = text;
+      return n;
+    }
+
+    // 1. TOP-DOWN PLAN (590 x 360 cm)
+    (function drawPlan() {
+      const L = 590, W = 360;
+      const vw = 960, vh = 560;
+      const pl = 74, pr = 64, pt = 64, pb = 68;
+      const sc = Math.min((vw - pl - pr) / L, (vh - pt - pb) / W);
+      const px = (x) => pl + x * sc;
+      const py = (y) => pt + y * sc;
+
+      const svg = el('svg', { viewBox: `0 0 ${vw} ${vh}`, class: 'drawing' });
+
+      // Light 100cm grid
+      const gg = el('g', { stroke: '#f3f4f6', 'stroke-width': 1 });
+      for (let x = 0; x <= 590; x += 50) gg.appendChild(el('line', { x1: px(x), y1: py(0), x2: px(x), y2: py(W) }));
+      for (let y = 0; y <= 360; y += 60) gg.appendChild(el('line', { x1: px(0), y1: py(y), x2: px(L), y2: py(y) }));
+      svg.appendChild(gg);
+
+      // Room outline
+      svg.appendChild(el('rect', {
+        x: px(0), y: py(0), width: L * sc, height: W * sc,
+        fill: '#ffffff', stroke: '#111827', 'stroke-width': 2.5
+      }));
+
+      // Ceiling reserved zone (x=205..450, y=88..272)
+      svg.appendChild(el('rect', {
+        x: px(205), y: py(88), width: 245 * sc, height: 184 * sc,
+        fill: '#f9fafb', stroke: '#9ca3af', 'stroke-width': 1.2, 'stroke-dasharray': '5 4'
+      }));
+      svg.appendChild(el('text', {
+        x: px(327.5), y: py(180) + 4, 'text-anchor': 'middle',
+        fill: '#6b7280', 'font-size': 11, 'font-family': 'var(--mono)'
+      }, '天花板預留避讓區（y=88~272 cm）'));
+
+      // Central beam (x=461.5..488)
+      svg.appendChild(el('rect', {
+        x: px(461.5), y: py(0), width: 26.5 * sc, height: W * sc,
+        fill: '#e5e7eb', stroke: '#6b7280', 'stroke-width': 1, 'stroke-dasharray': '4 3'
+      }));
+      svg.appendChild(el('text', {
+        x: px(474.75), y: py(0) - 8, 'text-anchor': 'middle',
+        fill: '#4b5563', 'font-size': 10.5, 'font-family': 'var(--mono)'
+      }, '橫梁 461.5~488'));
+
+      // Corner reserved triangles (42.5 cm legs at A2-B1 and A1-B1)
+      svg.appendChild(el('polygon', { points: `${px(0)},${py(0)} ${px(42.5)},${py(0)} ${px(0)},${py(42.5)}`, fill: '#f3f4f6', stroke: '#9ca3af', 'stroke-dasharray': '3 2' }));
+      svg.appendChild(el('polygon', { points: `${px(L)},${py(0)} ${px(L - 42.5)},${py(0)} ${px(L)},${py(42.5)}`, fill: '#f3f4f6', stroke: '#9ca3af', 'stroke-dasharray': '3 2' }));
+
+      // AC reserved box on A1 (y=134..226, depth 24) — no P-AC outlet marker
+      svg.appendChild(el('rect', {
+        x: px(L - 24), y: py(134), width: 24 * sc, height: 92 * sc,
+        fill: '#e0f2fe', stroke: '#0369a1', 'stroke-width': 1.8, 'stroke-dasharray': '4 2'
+      }));
+      svg.appendChild(el('text', {
+        x: px(L - 12), y: py(180) + 3, 'text-anchor': 'middle',
+        transform: `rotate(-90 ${px(L - 12)} ${py(180)})`,
+        fill: '#0369a1', 'font-size': 10, 'font-weight': 700, 'font-family': 'var(--mono)'
+      }, '冷氣安裝預留區'));
+
+      // Entrance door on A2 (y=270..360 outward)
+      svg.appendChild(el('line', { x1: px(0), y1: py(270), x2: px(0), y2: py(360), stroke: '#ffffff', 'stroke-width': 4 }));
+      const dr = 90 * sc;
+      const lx = px(0) - dr * 0.866, ly = py(360) - dr * 0.5;
+      svg.appendChild(el('line', { x1: px(0), y1: py(360), x2: lx, y2: ly, stroke: '#374151', 'stroke-width': 2.2 }));
+      svg.appendChild(el('path', { d: `M ${px(0)} ${py(270)} A ${dr} ${dr} 0 0 0 ${lx} ${ly}`, fill: 'none', stroke: '#9ca3af', 'stroke-dasharray': '3 3' }));
+      svg.appendChild(el('text', { x: px(0) - 8, y: py(315), 'text-anchor': 'end', fill: '#374151', 'font-size': 10.5, 'font-weight': 700 }, '入口門(外開)'));
+
+      // Tracks T1, T2, T3
+      const tracks = [
+        { id: 'T1 長 405 cm（距 B1 65 cm）', x1: 50, y1: 65, x2: 455, y2: 65, tx: 252, ty: 53 },
+        { id: 'T2 長 405 cm（距 B2 65 cm）', x1: 50, y1: 295, x2: 455, y2: 295, tx: 252, ty: 312 }
+      ];
+      for (const t of tracks) {
+        svg.appendChild(el('line', { x1: px(t.x1), y1: py(t.y1), x2: px(t.x2), y2: py(t.y2), stroke: '#111827', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+        svg.appendChild(el('circle', { cx: px(t.x1), cy: py(t.y1), r: 4, fill: '#111827' }));
+        svg.appendChild(el('circle', { cx: px(t.x2), cy: py(t.y2), r: 4, fill: '#111827' }));
+        svg.appendChild(el('text', {
+          x: px(t.tx), y: py(t.ty), 'text-anchor': 'middle',
+          fill: '#111827', 'font-size': 11, 'font-weight': 700, 'font-family': 'var(--mono)'
+        }, t.id));
+      }
+      // T3 recess track
+      svg.appendChild(el('line', { x1: px(520), y1: py(60), x2: px(520), y2: py(300), stroke: '#111827', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+      svg.appendChild(el('text', {
+        x: px(510), y: py(180), 'text-anchor': 'middle',
+        transform: `rotate(-90 ${px(510)} ${py(180)})`,
+        fill: '#111827', 'font-size': 10.5, 'font-weight': 700, 'font-family': 'var(--mono)'
+      }, 'T3 長 240 cm (距A1 70)'));
+
+      // Dimension helpers for T1 start/end (50 and 455)
+      svg.appendChild(el('text', { x: px(50), y: py(65) - 10, 'text-anchor': 'middle', fill: '#4b5563', 'font-size': 9.5, 'font-family': 'var(--mono)' }, 'x=50'));
+      svg.appendChild(el('text', { x: px(455), y: py(65) - 10, 'text-anchor': 'end', fill: '#4b5563', 'font-size': 9.5, 'font-family': 'var(--mono)' }, 'x=455'));
+
+      // SW1 switch (B2 x=20) & SW-OLD (B2 x=295)
+      svg.appendChild(el('rect', { x: px(20) - 7, y: py(W) - 14, width: 14, height: 14, rx: 2, fill: '#b91c1c', stroke: '#ffffff', 'stroke-width': 1.5 }));
+      svg.appendChild(el('text', { x: px(20) + 12, y: py(W) - 4, fill: '#b91c1c', 'font-size': 10.5, 'font-weight': 700, 'font-family': 'var(--mono)' }, 'SW1 單切 (x=20, z=120)'));
+
+      svg.appendChild(el('rect', { x: px(295) - 5, y: py(W) - 10, width: 10, height: 10, fill: '#ffffff', stroke: '#9ca3af', 'stroke-dasharray': '2 1' }));
+
+      // 5 Outlets P1-P5 (all 110V 2-gang, z=35 cm)
+      const outlets = [
+        { id: 'P1 雙孔 (y=60)', wall: 'A2', x: 0, y: 60 },
+        { id: 'P2 雙孔 (x=244)', wall: 'B1', x: 244, y: 0 },
+        { id: 'P3 雙孔 (x=460)', wall: 'B1', x: 460, y: 0 },
+        { id: 'P4 雙孔 (x=270)', wall: 'B2', x: 270, y: W },
+        { id: 'P5 雙孔 (x=455)', wall: 'B2', x: 455, y: W }
+      ];
+      for (const o of outlets) {
+        let cx = px(o.x), cy = py(o.y), tx = cx, ty = cy, anchor = 'middle';
+        if (o.wall === 'A2') { cx += 7; tx = cx + 11; ty = cy + 4; anchor = 'start'; }
+        else if (o.wall === 'B1') { cy += 7; ty = cy + 17; }
+        else if (o.wall === 'B2') { cy -= 7; ty = cy - 11; }
+        svg.appendChild(el('rect', { x: cx - 6, y: cy - 6, width: 12, height: 12, rx: 2, fill: '#fff7ed', stroke: '#c2410c', 'stroke-width': 2 }));
+        svg.appendChild(el('text', { x: tx, y: ty, 'text-anchor': anchor, fill: '#c2410c', 'font-size': 10.5, 'font-weight': 700, 'font-family': 'var(--mono)' }, o.id));
+      }
+
+      // Ruler bottom (X)
+      for (let x = 0; x <= 550; x += 100) {
+        svg.appendChild(el('line', { x1: px(x), y1: py(W), x2: px(x), y2: py(W) + 6, stroke: '#6b7280' }));
+        svg.appendChild(el('text', { x: px(x), y: py(W) + 20, 'text-anchor': 'middle', fill: '#6b7280', 'font-size': 10, 'font-family': 'var(--mono)' }, `${x}`));
+      }
+      svg.appendChild(el('line', { x1: px(590), y1: py(W), x2: px(590), y2: py(W) + 6, stroke: '#6b7280' }));
+      svg.appendChild(el('text', { x: px(590), y: py(W) + 20, 'text-anchor': 'middle', fill: '#6b7280', 'font-size': 10, 'font-family': 'var(--mono)' }, '590 cm'));
+
+      // Wall Titles
+      svg.appendChild(el('text', { x: px(L / 2), y: py(0) - 32, 'text-anchor': 'middle', fill: '#111827', 'font-size': 12.5, 'font-weight': 700 }, 'B1 左長牆（全長 590 cm）'));
+      svg.appendChild(el('text', { x: px(L / 2), y: py(W) + 46, 'text-anchor': 'middle', fill: '#111827', 'font-size': 12.5, 'font-weight': 700 }, 'B2 右長牆（門鉸鏈側 · 全長 590 cm）'));
+      svg.appendChild(el('text', { x: px(0) - 46, y: py(W / 2), 'text-anchor': 'middle', transform: `rotate(-90 ${px(0) - 46} ${py(W / 2)})`, fill: '#111827', 'font-size': 12.5, 'font-weight': 700 }, 'A2 入口牆（360 cm）'));
+      svg.appendChild(el('text', { x: px(L) + 40, y: py(W / 2), 'text-anchor': 'middle', transform: `rotate(90 ${px(L) + 40} ${py(W / 2)})`, fill: '#111827', 'font-size': 12.5, 'font-weight': 700 }, 'A1 後牆（冷氣側 · 360 cm）'));
+
+      document.getElementById('plan-svg').appendChild(svg);
+    })();
+
+    // 2. WALL ELEVATIONS (A2, B1, B2)
+    function drawWallElev(containerId, wallW, leftLabel, rightLabel, points, extras = []) {
+      const H = 290;
+      const vw = 360, vh = 220, pl = 36, pr = 16, pt = 18, pb = 34;
+      const sc = Math.min((vw - pl - pr) / wallW, (vh - pt - pb) / H);
+      const ox = pl + ((vw - pl - pr) - wallW * sc) / 2;
+      const ex = (u) => ox + u * sc;
+      const ez = (z) => pt + (H - z) * sc;
+      const svg = el('svg', { viewBox: `0 0 ${vw} ${vh}`, class: 'drawing' });
+
+      svg.appendChild(el('rect', { x: ex(0), y: ez(H), width: wallW * sc, height: H * sc, fill: '#ffffff', stroke: '#111827', 'stroke-width': 1.8 }));
+
+      // Extra rectangles (door / beam)
+      for (const r of extras) {
+        svg.appendChild(el('rect', {
+          x: ex(r.u0), y: ez(r.z1), width: (r.u1 - r.u0) * sc, height: (r.z1 - r.z0) * sc,
+          fill: r.fill || '#f3f4f6', stroke: r.stroke || '#9ca3af', 'stroke-dasharray': r.dash || 'none'
+        }));
+        if (r.label) {
+          svg.appendChild(el('text', { x: ex((r.u0 + r.u1) / 2), y: ez((r.z0 + r.z1) / 2) + 3, 'text-anchor': 'middle', fill: '#6b7280', 'font-size': 9.5 }, r.label));
+        }
+      }
+
+      // 35 cm reference line
+      svg.appendChild(el('line', { x1: ex(0), y1: ez(35), x2: ex(wallW), y2: ez(35), stroke: '#fdba74', 'stroke-dasharray': '3 3' }));
+      svg.appendChild(el('text', { x: ex(0) - 5, y: ez(35) + 3, 'text-anchor': 'end', fill: '#c2410c', 'font-size': 9, 'font-family': 'var(--mono)' }, '35'));
+      svg.appendChild(el('text', { x: ex(0) - 5, y: ez(H) + 4, 'text-anchor': 'end', fill: '#6b7280', 'font-size': 9, 'font-family': 'var(--mono)' }, '290'));
+      svg.appendChild(el('text', { x: ex(0) - 5, y: ez(0) + 3, 'text-anchor': 'end', fill: '#6b7280', 'font-size': 9, 'font-family': 'var(--mono)' }, '0'));
+
+      // Points
+      for (const p of points) {
+        const col = p.type === 'switch' ? '#b91c1c' : '#c2410c';
+        svg.appendChild(el('rect', { x: ex(p.u) - 5, y: ez(p.z) - 5, width: 10, height: 10, rx: 1.5, fill: p.type === 'switch' ? '#b91c1c' : '#fff7ed', stroke: col, 'stroke-width': 1.8 }));
+        svg.appendChild(el('line', { x1: ex(p.u), y1: ez(p.z) + 5, x2: ex(p.u), y2: ez(0), stroke: col, 'stroke-width': 0.8, 'stroke-dasharray': '2 2' }));
+        svg.appendChild(el('text', { x: ex(p.u), y: ez(p.z) - 9, 'text-anchor': 'middle', fill: col, 'font-size': 9.5, 'font-weight': 700, 'font-family': 'var(--mono)' }, p.label));
+        svg.appendChild(el('text', { x: ex(p.u), y: ez(0) + 14, 'text-anchor': 'middle', fill: col, 'font-size': 9, 'font-family': 'var(--mono)' }, `${p.u}`));
+      }
+
+      svg.appendChild(el('text', { x: ex(0), y: ez(0) + 27, 'text-anchor': 'start', fill: '#4b5563', 'font-size': 9.5 }, leftLabel));
+      svg.appendChild(el('text', { x: ex(wallW), y: ez(0) + 27, 'text-anchor': 'end', fill: '#4b5563', 'font-size': 9.5 }, rightLabel));
+
+      document.getElementById(containerId).appendChild(svg);
+    }
+
+    drawWallElev('elev-a2', 360, '← B1 (0)', 'B2 (360) →', [
+      { u: 60, z: 35, label: 'P1 雙孔' }
+    ], [
+      { u0: 270, u1: 360, z0: 0, z1: 206.5, label: '入口門' },
+      { u0: 0, u1: 42.5, z0: 0, z1: 240, dash: '3 2', fill: '#f9fafb' }
+    ]);
+
+    drawWallElev('elev-b1', 590, '← A2 (0)', 'A1 (590) →', [
+      { u: 244, z: 35, label: 'P2 雙孔' },
+      { u: 460, z: 35, label: 'P3 雙孔' }
+    ], [
+      { u0: 461.5, u1: 488, z0: 255.5, z1: 290, fill: '#e5e7eb', stroke: '#6b7280' },
+      { u0: 0, u1: 42.5, z0: 0, z1: 240, dash: '3 2', fill: '#f9fafb' },
+      { u0: 547.5, u1: 590, z0: 0, z1: 240, dash: '3 2', fill: '#f9fafb' }
+    ]);
+
+    drawWallElev('elev-b2', 590, '← A2 (0)', 'A1 (590) →', [
+      { u: 20, z: 120, label: 'SW1 (z=120)', type: 'switch' },
+      { u: 270, z: 35, label: 'P4 雙孔' },
+      { u: 455, z: 35, label: 'P5 雙孔' }
+    ], [
+      { u0: 461.5, u1: 488, z0: 255.5, z1: 290, fill: '#e5e7eb', stroke: '#6b7280' }
+    ]);
+  </script>
+</body>
+</html>
